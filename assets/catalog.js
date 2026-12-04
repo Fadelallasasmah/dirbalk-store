@@ -2,7 +2,7 @@
    Colour variants for Collection 01, layered on top of products.js /
    products.en.js (load this file right AFTER the products file).
 
-   - Jacket + pants: black / blue / indigo.  Tee: black / white / grey.
+   - Jacket + pants: black / indigo (blue dropped in production, Dec 2026).  Tee: black / white / grey.
    - Each colour has its own images + its own S/M/L stock.
    - A colour with no photos yet falls back to the silhouette tinted in
      that colour, so a new colour can go live before its shoot.
@@ -27,8 +27,8 @@
 
   /* order = order of the circles under each product (left→right in reading order) */
   var VARIANTS = {
-    'DB-JAC-01': { order: ['black', 'blue', 'indigo'], def: 'indigo', photos: { black: true, blue: true, indigo: true } }, // reference photos on every colour for now
-    'DB-DEN-01': { order: ['black', 'blue', 'indigo'], def: 'indigo', photos: { black: true, blue: true, indigo: true } }, // reference photos on every colour for now
+    'DB-JAC-01': { order: ['black', 'indigo'], def: 'indigo', photos: { black: true, indigo: true } }, // reference photos on every colour for now
+    'DB-DEN-01': { order: ['black', 'indigo'], def: 'indigo', photos: { black: true, indigo: true } }, // reference photos on every colour for now
     'DB-TEE-01': { order: ['black', 'white', 'grey'],  def: 'white',  photos: { white: true } }
   };
 
