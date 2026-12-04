@@ -85,7 +85,7 @@
       <aside class="sum">
         <h2>Order summary</h2>
         <div class="row"><span class="m">Subtotal</span><span id="sub">0 JD</span></div>
-        <div class="row"><span class="m">Shipping</span><span class="m">Calculated at checkout</span></div>
+        <div class="row"><span class="m">Delivery</span><span id="del">0 JD</span></div>
         <div class="row total"><span>Total</span><span id="total">0 JD</span></div>
         <button type="button" class="btn block" id="go">Proceed to checkout</button>
         <a href="/shop.html" class="cont">Continue shopping</a>
@@ -141,7 +141,9 @@
       '</div>';
     }).join('');
     document.getElementById('sub').textContent = sub + ' JD';
-    document.getElementById('total').textContent = sub + ' JD';
+    var fee = sub > 0 ? CAT.deliveryFee : 0;
+    document.getElementById('del').textContent = fee + ' JD';
+    document.getElementById('total').textContent = (sub + fee) + ' JD';
     var go = document.getElementById('go');
     go.disabled = over;
     S.updateCount();

@@ -235,7 +235,7 @@
 
   <div class="step-section" id="step4">
     <h1>Payment</h1>
-    <div class="pay-opt"><span class="r"></span><div><b>Cash on delivery</b><span>You pay when the piece arrives and you've seen it for yourself. Delivery fees depend on your area — we confirm them with you on WhatsApp.</span></div></div>
+    <div class="pay-opt"><span class="r"></span><div><b>Cash on delivery</b><span>You pay when the piece arrives and you've seen it for yourself. Delivery anywhere in Jordan is a flat 2 JD.</span></div></div>
     <div class="pay-opt off"><span class="r"></span><div><b>Card payment</b><span>Coming soon.</span></div></div>
     <div class="pay-gap"></div>
     <button type="button" class="primary-btn" id="toReviewBtn">Continue to review</button>
@@ -326,7 +326,7 @@
     <div id="summaryItems"></div>
     <div class="summary-total" id="summaryTotalRow" style="display:none;">
       <div class="s-row"><span class="m">Subtotal</span><span id="summarySub">0 JD</span></div>
-      <div class="s-row"><span class="m">Shipping</span><span class="m">Confirmed on WhatsApp</span></div>
+      <div class="s-row"><span class="m">Delivery</span><span id="summaryDel">0 JD</span></div>
       <div class="s-row t"><span>Total</span><strong id="summaryTotal">0 JD</strong></div>
     </div>
   </aside>
@@ -436,7 +436,8 @@
         '<p class="summary-price">' + (p.price * line.qty) + ' JD</p>';
       container.appendChild(row);
     });
-    document.getElementById('summaryTotal').textContent = total + ' JD';
+    document.getElementById('summaryDel').textContent = CAT.deliveryFee + ' JD';
+    document.getElementById('summaryTotal').textContent = (total + CAT.deliveryFee) + ' JD';
     document.getElementById('summarySub').textContent = total + ' JD';
   }
 
@@ -492,8 +493,8 @@
 
     document.getElementById('reviewTotals').innerHTML =
       '<div class="rt-row"><span>Subtotal</span><span>' + subtotal + ' JD</span></div>' +
-      '<div class="rt-row"><span>Shipping</span><span>Confirmed on WhatsApp</span></div>' +
-      '<div class="rt-row rt-grand"><span>Total</span><strong>' + subtotal + ' JD</strong></div>';
+      '<div class="rt-row"><span>Delivery</span><span>' + CAT.deliveryFee + ' JD</span></div>' +
+      '<div class="rt-row rt-grand"><span>Total</span><strong>' + (subtotal + CAT.deliveryFee) + ' JD</strong></div>';
   }
 
   document.getElementById('miniLb').addEventListener('click', () => {
@@ -693,7 +694,7 @@
     confirmOrderBtn.textContent = 'Placing your order...';
     document.getElementById('submitOrderError').style.display = 'none';
 
-    const total = cartTotal();
+    const total = cartTotal() + CAT.deliveryFee; // pieces + flat delivery (the server prices it again)
 
     const orderPayload = {
       name: shippingData.fullName,
