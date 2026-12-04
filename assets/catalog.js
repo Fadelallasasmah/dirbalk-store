@@ -60,7 +60,11 @@
     return null;
   }
 
+  /* flat delivery anywhere in Jordan (JD). Keep in sync with DELIVERY_FEE in Apps Script. */
+  var DELIVERY_FEE = 2;
+
   var C = {
+    deliveryFee: DELIVERY_FEE,
     names: NAMES,
 
     colors: function (p) { return (p && p.colors) || []; },
